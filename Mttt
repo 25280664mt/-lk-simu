@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>İlk Mühendislik Simülatörüm</title>
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        .kutu { margin-bottom: 15px; }
+        .sonuc { font-size: 20px; font-weight: bold; color: #0056b3; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Basit Sistem Simülatörü</h2>
+    
+    <div class="kutu">
+        <label>1. Parametre (a): <span id="deger1">1</span></label><br>
+        <input type="range" id="girdi1" min="0" max="10" value="1" oninput="hesapla()">
+    </div>
+
+    <div class="kutu">
+        <label>2. Parametre (b): <span id="deger2">2</span></label><br>
+        <input type="range" id="girdi2" min="0" max="10" value="2" oninput="hesapla()">
+    </div>
+
+    <div class="sonuc">
+        Sistem Çıktısı (a + b) = <span id="cikti">3</span>
+    </div>
+
+    <script>
+        function hesapla() {
+            // 1. Girdileri al
+            let a = Number(document.getElementById("girdi1").value);
+            let b = Number(document.getElementById("girdi2").value);
+            
+            // 2. Ekrandaki etiketleri güncelle
+            document.getElementById("deger1").innerText = a;
+            document.getElementById("deger2").innerText = b;
+
+            // 3. Matematiksel modeli çalıştır ve yazdır
+            document.getElementById("cikti").innerText = a + b;
+        }
+    </script>
+</body>
+</html>
